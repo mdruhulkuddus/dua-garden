@@ -4,9 +4,11 @@ const status = document.querySelector('#library-status');
 const statusMessage = document.querySelector('#status-message');
 const retry = document.querySelector('#retry');
 const reader = document.querySelector('#reader');
-const topicNav = document.querySelector('#topic-navigation');
+const sidebarNavigation = document.querySelector('#sidebar-navigation');
 const sidebarLinks = document.querySelector('#topic-links');
 const menuButton = document.querySelector('#menu-button');
+const topicView = document.querySelector('#topic-view');
+const topicContent = document.querySelector('#topic-content');
 const heading = document.querySelector('#topic-heading');
 const description = document.querySelector('#topic-description');
 const filters = document.querySelector('#source-filters');
@@ -14,6 +16,12 @@ const count = document.querySelector('#result-count');
 const resultList = document.querySelector('#dua-list');
 const sizeButton = document.querySelector('#arabic-size');
 const cardTemplate = document.querySelector('#dua-card-template');
+const pdfView = document.querySelector('#pdf-view');
+const pdfHeading = document.querySelector('#pdf-heading');
+const pdfDocument = document.querySelector('#pdf-document');
+const pdfOpen = document.querySelector('#pdf-open');
+const pdfLinks = new Map();
+const topicLinks = new Map();
 const formatNumber = new Intl.NumberFormat('bn-BD');
 const linkLabels = { video: 'ভিডিও', audio: 'অডিও', text: 'লেখা' };
 
@@ -23,10 +31,20 @@ let topicsBySlug;
 let sourceLabels;
 let activeTopic;
 let activeSource = '';
+let activePdf;
+let activeSidebarLink;
+
+for (const link of document.querySelectorAll('#pdf-links a[data-pdf]')) {
+  if (!link.textContent.trim()) {
+    const path = new URL(link.dataset.pdf, document.baseURI).pathname;
+    link.textContent = decodeURIComponent(path.split('/').pop());
+  }
+  pdfLinks.set(link.hash, link);
+}
 
 function setMenu(open) {
   menuButton.setAttribute('aria-expanded', String(open));
-  topicNav.classList.toggle('is-open', open);
+  sidebarNavigation.classList.toggle('is-open', open);
 }
 
 function topicLink(topic) {
@@ -49,9 +67,11 @@ function externalLink(label, url) {
 
 function buildNavigation() {
   for (const topic of library.topics) {
+    const link = topicLink(topic);
     const item = document.createElement('li');
-    item.append(topicLink(topic));
+    item.append(link);
     sidebarLinks.append(item);
+    topicLinks.set(topic.id, link);
   }
 
   for (const source of [{ id: '', labelBn: 'সব উৎস' }, ...library.sourceTypes]) {
@@ -128,25 +148,14 @@ function renderResults() {
   }
 }
 
-function selectTopic(topic, moveFocus = false) {
-  setMenu(false);
+function selectTopic(topic) {
+  if (activeTopic === topic) return;
 
-  if (activeTopic !== topic) {
-    activeTopic = topic;
-    activeSource = '';
-    heading.textContent = topic.nameBn;
-    description.textContent = topic.descriptionBn;
-    for (const link of sidebarLinks.querySelectorAll('a')) {
-      if (link.dataset.topicId === topic.id) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    }
-    renderResults();
-  }
-
-  if (moveFocus) {
-    heading.focus({ preventScroll: true });
-    heading.scrollIntoView({ block: 'center' });
-  }
+  activeTopic = topic;
+  activeSource = '';
+  heading.textContent = topic.nameBn;
+  description.textContent = topic.descriptionBn;
+  renderResults();
 }
 
 function topicFromLocation() {
@@ -159,6 +168,45 @@ function topicFromLocation() {
   return topicsBySlug.get(slug) ?? topicsById.get('marriage-family') ?? library.topics[0];
 }
 
+function showPage(moveFocus = false) {
+  const pdf = pdfLinks.get(window.location.hash);
+  const topic = !pdf && library ? topicFromLocation() : null;
+
+  topicView.hidden = Boolean(pdf);
+  pdfView.hidden = !pdf;
+  if (pdf !== activePdf) {
+    activePdf = pdf;
+    if (pdf) {
+      const title = pdf.textContent.trim();
+      // A fresh frame keeps browser history scoped to the sidebar links.
+      const frame = document.createElement('iframe');
+      frame.className = 'pdf-frame';
+      frame.title = title;
+      frame.src = pdf.dataset.pdf;
+      pdfHeading.textContent = title;
+      pdfOpen.href = pdf.dataset.pdf;
+      pdfDocument.replaceChildren(frame);
+    } else {
+      pdfDocument.replaceChildren();
+    }
+  }
+  if (topic) selectTopic(topic);
+
+  const sidebarLink = pdf ?? topicLinks.get(topic?.id);
+  if (sidebarLink !== activeSidebarLink) {
+    activeSidebarLink?.removeAttribute('aria-current');
+    activeSidebarLink = sidebarLink;
+    activeSidebarLink?.setAttribute('aria-current', 'page');
+  }
+
+  if (moveFocus) {
+    setMenu(false);
+    const pageHeading = pdf ? pdfHeading : topic ? heading : statusMessage;
+    pageHeading.focus({ preventScroll: true });
+    pageHeading.scrollIntoView({ block: 'center' });
+  }
+}
+
 async function start() {
   const isRetry = !retry.hidden;
   retry.hidden = true;
@@ -169,7 +217,7 @@ async function start() {
   } catch {
     statusMessage.textContent = 'দোয়াগুলো লোড করা যায়নি।';
     retry.hidden = false;
-    if (isRetry) retry.focus();
+    if (isRetry && !activePdf) retry.focus();
     return;
   }
 
@@ -177,26 +225,24 @@ async function start() {
   topicsBySlug = new Map(library.topics.map(topic => [topic.slug, topic]));
   sourceLabels = new Map(library.sourceTypes.map(source => [source.id, source.labelBn]));
   buildNavigation();
-  selectTopic(topicFromLocation());
-  reader.hidden = false;
   status.hidden = true;
-  if (isRetry) heading.focus();
+  topicContent.hidden = false;
+  showPage();
+  if (isRetry && !activePdf) heading.focus();
 }
 
 reader.addEventListener('click', event => {
   const modified = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
-  const link = event.target.closest('a[data-topic-id]');
+  const link = event.target.closest('a[data-topic-id], a[data-pdf]');
   if (!link || modified) return;
 
   event.preventDefault();
-  const topic = topicsById.get(link.dataset.topicId);
-  if (topic !== activeTopic) history.pushState(null, '', link.href);
-  selectTopic(topic, true);
+  const isCurrentTopic = activeTopic && !activePdf && link.dataset.topicId === activeTopic.id;
+  if (!isCurrentTopic && link.hash !== window.location.hash) history.pushState(null, '', link.href);
+  showPage(true);
 });
 
-window.addEventListener('hashchange', () => {
-  if (library) selectTopic(topicFromLocation(), true);
-});
+window.addEventListener('hashchange', () => showPage(true));
 
 filters.addEventListener('click', event => {
   const button = event.target.closest('button[data-source-id]');
@@ -227,4 +273,6 @@ document.querySelector('.skip').addEventListener('click', event => {
   document.querySelector('#reading').focus();
 });
 
+showPage();
+reader.hidden = false;
 start();

@@ -10,6 +10,16 @@ From the project folder, start the static server and open [http://127.0.0.1:8000
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
+## Add a PDF
+
+Copy the file into `assets/pdf/`. Add a list item under `pdf-links` in `index.html` with a unique `#pdf/` fragment and a `data-pdf` path pointing to the file.
+
+```html
+<li><a href="#pdf/example" data-pdf="assets/pdf/example.pdf">পিডিএফের নাম</a></li>
+```
+
+The link text appears in the sidebar and above the embedded PDF. Leave the link text empty to use the filename.
+
 ## Add a topic
 
 Append an object to the existing `topics` array. Give the topic a unique `id` and `slug`. The slug is used in the topic URL. The Bengali name appears in the navigation and banner, and the description appears below the banner title.

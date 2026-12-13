@@ -8,51 +8,72 @@
   <title>Dua Garden — বিষয়ভিত্তিক দোয়া</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="js/app.js"></script>
-  <noscript><style>#library-status, .skip { display: none; }</style></noscript>
+  <noscript><style>.skip { display: none; }</style></noscript>
 </head>
 <body>
-  <a class="skip" href="#reading">দোয়ার অংশে যান</a>
+  <a class="skip" href="#reading">পড়ার অংশে যান</a>
   <header class="top">
     <div class="top-inner">
       <a class="brand" href="./" lang="en"><span class="seed" aria-hidden="true">✿</span>Dua Garden</a>
     </div>
   </header>
 
-  <section class="library-status" id="library-status">
-    <p id="status-message" role="status">দোয়াগুলো লোড হচ্ছে…</p>
-    <button class="control" id="retry" type="button" hidden>আবার চেষ্টা করুন</button>
-  </section>
   <noscript><p class="library-status">দোয়াগুলো দেখতে জাভাস্ক্রিপ্ট চালু করুন।</p></noscript>
 
   <div class="layout" id="reader" hidden>
     <aside class="sidebar">
-      <button class="control menu-button" id="menu-button" type="button" aria-controls="topic-navigation" aria-expanded="false">
-        <span class="menu-icon" aria-hidden="true"></span>বিষয় বাছুন
+      <button class="control menu-button" id="menu-button" type="button" aria-controls="sidebar-navigation" aria-expanded="false">
+        <span class="menu-icon" aria-hidden="true"></span>বিষয় ও পিডিএফ বাছুন
       </button>
-      <nav id="topic-navigation" aria-labelledby="topic-label">
-        <h2 id="topic-label">বিষয়সমূহ</h2>
-        <ul id="topic-links"></ul>
-      </nav>
+      <div id="sidebar-navigation">
+        <nav aria-labelledby="topic-label">
+          <h2 id="topic-label">বিষয়সমূহ</h2>
+          <ul class="sidebar-links" id="topic-links"></ul>
+        </nav>
+        <nav aria-labelledby="pdf-label">
+          <h2 id="pdf-label">পিডিএফ</h2>
+          <ul class="sidebar-links" id="pdf-links">
+            <li><a href="#pdf/morning-evening-duas" data-pdf="assets/pdf/morning-evening-duas.pdf">সকাল-সন্ধ্যার দোয়া ও যিকির</a></li>
+          </ul>
+        </nav>
+      </div>
     </aside>
 
     <main id="reading" tabindex="-1">
-      <section class="hero" aria-labelledby="topic-heading">
-        <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="hero-copy">
-          <h1 id="topic-heading" tabindex="-1"></h1>
-          <p id="topic-description"></p>
-        </div>
-      </section>
+      <div id="topic-view">
+        <section class="library-status" id="library-status">
+          <p id="status-message" role="status" tabindex="-1">দোয়াগুলো লোড হচ্ছে…</p>
+          <button class="control" id="retry" type="button" hidden>আবার চেষ্টা করুন</button>
+        </section>
 
-      <div class="toolbar">
-        <div id="source-filters" role="group" aria-label="উৎস বাছুন"></div>
-        <button class="control size" id="arabic-size" type="button" aria-pressed="false">
-          <span class="size-icon" lang="ar" aria-hidden="true">أ</span>আরবি বড় করুন
-        </button>
+        <div id="topic-content" hidden>
+          <section class="hero" aria-labelledby="topic-heading">
+            <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="hero-copy">
+              <h1 id="topic-heading" tabindex="-1"></h1>
+              <p id="topic-description"></p>
+            </div>
+          </section>
+
+          <div class="toolbar">
+            <div id="source-filters" role="group" aria-label="উৎস বাছুন"></div>
+            <button class="control size" id="arabic-size" type="button" aria-pressed="false">
+              <span class="size-icon" lang="ar" aria-hidden="true">أ</span>আরবি বড় করুন
+            </button>
+          </div>
+
+          <p class="count" id="result-count" role="status" aria-atomic="true"></p>
+          <section class="cards" id="dua-list" aria-label="দোয়াসমূহ"></section>
+        </div>
       </div>
 
-      <p class="count" id="result-count" role="status" aria-atomic="true"></p>
-      <section class="cards" id="dua-list" aria-label="দোয়াসমূহ"></section>
+      <section class="card pdf-view" id="pdf-view" aria-labelledby="pdf-heading" hidden>
+        <div class="pdf-header">
+          <h1 id="pdf-heading" tabindex="-1"></h1>
+          <a class="control pdf-open" id="pdf-open" target="_blank" rel="noopener">নতুন ট্যাবে পিডিএফ খুলুন</a>
+        </div>
+        <div id="pdf-document"></div>
+      </section>
     </main>
   </div>
 
