@@ -212,13 +212,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dua-arabic {
   margin: 1rem 0;
   font-family: "Noto Naskh Arabic", Amiri, "Traditional Arabic", "Times New Roman", serif;
-  font-size: clamp(1.95rem, 3.6vw, 2.5rem);
+  font-size: clamp(1.6rem, 2.8vw, 2rem);
   line-height: 1.95;
   overflow-wrap: anywhere;
   text-align: start;
 }
 
-.arabic-enlarged .dua-arabic { font-size: clamp(2.55rem, 5vw, 3.5rem); }
+.arabic-enlarged .dua-arabic { font-size: clamp(2.1rem, 4vw, 2.75rem); }
 .meaning { border-top: 1px solid var(--line); padding-top: 1rem; }
 .meaning h3, .related h3 { margin: 0; font-size: .95rem; color: var(--muted); }
 .meaning p { margin: .3rem 0 0; line-height: 1.85; }
