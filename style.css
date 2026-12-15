@@ -206,13 +206,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .meta { display: flex; font-size: .9rem; }
 .dua-source { padding: .22rem .65rem; background: #e6eee2; border-radius: 2rem; font-weight: 700; }
-.dua-title { margin: .85rem 0 .28rem; font-size: clamp(1.28rem, 2.5vw, 1.8rem); line-height: 1.45; }
+.dua-title { margin: .85rem 0 .28rem; font-size: clamp(1.125rem, 2.2vw, 1.6rem); line-height: 1.45; }
 .dua-context { color: var(--muted); margin: 0; white-space: pre-line; }
 
 .dua-arabic {
   margin: 1rem 0;
   font-family: "Noto Naskh Arabic", Amiri, "Traditional Arabic", "Times New Roman", serif;
-  font-size: clamp(1.6rem, 2.8vw, 2rem);
+  font-size: clamp(1.00rem, 2.2vw, 1.25rem);
   line-height: 1.95;
   overflow-wrap: anywhere;
   text-align: start;
