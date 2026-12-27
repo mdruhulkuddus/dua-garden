@@ -68,6 +68,13 @@ function externalLink(label, url) {
 function buildNavigation() {
   for (const topic of library.topics) {
     const link = topicLink(topic);
+    const total = library.duas.filter(dua => dua.topicIds.includes(topic.id)).length;
+    const badge = document.createElement('span');
+    badge.className = 'topic-count';
+    badge.textContent = formatNumber.format(total);
+    link.setAttribute('aria-label', `${topic.nameBn}, ${badge.textContent}টি দোয়া`);
+    link.append(badge);
+
     const item = document.createElement('li');
     item.append(link);
     sidebarLinks.append(item);
