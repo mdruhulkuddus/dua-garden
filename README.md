@@ -1,8 +1,25 @@
 # Dua Garden
 
-Dua Garden is a Bengali dua library built with HTML, CSS, and JavaScript. Its topics, sources, and duas are stored in [data/library.json](data/library.json).
+Dua Garden একটি বাংলা দোয়া সংগ্রহ। এখানে **১০টি বিষয়ে ২৭টি দোয়া** আছে। প্রতিটি দোয়ার আরবি পাঠ ও বাংলা অর্থ পড়তে পারবেন।
+
+ওয়েবে দোয়া পড়ুন [**mdruhulkuddus.github.io/dua-garden/**](https://mdruhulkuddus.github.io/dua-garden/)
+
+## দোয়ার বিষয়সমূহ
+
+- বিবাহ ও পরিবার
+- সন্তান-সন্ততি
+- রিজিক ও কৃতজ্ঞতা
+- সুস্থতা ও আরোগ্য
+- জ্ঞান ও হিদায়াত
+- তাওবা ও ক্ষমা
+- সালাতের পরের দোয়া ও আমল
+- সকাল ও সন্ধার দোয়া
+- বিশেষ দোয়া
+- মুনাজাতে বিশেষ দোয়া
 
 ## Run locally
+
+Dua Garden is a Bengali dua library built with HTML, CSS, and JavaScript. Its topics, sources, and duas are stored in [data/library.json](data/library.json).
 
 From the project folder, start the static server and open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
