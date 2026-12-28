@@ -22,7 +22,7 @@ The browser loads the library over HTTP. A basic static host can serve the same 
 | [js/data-service.js](js/data-service.js) | Fetches and checks the three collections returned by the library |
 | [data/library.json](data/library.json) | The source of truth for topics, source categories, duas, citations, and optional links |
 | [fonts/](fonts/) | Local Noto Sans Bengali and Noto Naskh Arabic fonts and their license information |
-| [README.md](README.md) | Copyable JSON examples for adding topics, duas, and links |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Copyable JSON examples for adding topics, duas, and links |
 
 ## Reading and navigation
 
